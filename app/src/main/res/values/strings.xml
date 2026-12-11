@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">INTELLECT IT</string>
+    <string name="app_tagline_bn">নিজে শিখব, অন্যকে শেখাব, জ্ঞানের আলো ছড়িয়ে দেব।</string>
+    <string name="app_tagline_en">Learn • Prepare • Achieve</string>
+    <string name="org_founder">Md. Shakil Hasan</string>
+    <string name="org_mobile">01867081891</string>
+    <string name="org_whatsapp">01733760837</string>
+    <string name="org_website">https://intellectitbd.netlify.app/</string>
+    <string name="cd_brand_logo">INTELLECT IT official emblem logo</string>
+    <string name="cd_notifications">Notifications</string>
+    <string name="cd_profile">User profile</string>
+    <string name="cd_language_switch">Switch language between Bangla and English</string>
+    <string name="empty_exams_bn">এখনো কোনো পরীক্ষা প্রকাশ করা হয়নি।</string>
+    <string name="empty_questions_bn">এখনো কোনো প্রশ্ন যুক্ত করা হয়নি।</string>
+    <string name="empty_notices_bn">এখনো কোনো নোটিশ প্রকাশ করা হয়নি।</string>
+    <string name="empty_results_bn">এখনো কোনো ফলাফল প্রকাশ করা হয়নি।</string>
+    <string name="empty_leaderboard_bn">এখনো কোনো লিডারবোর্ড তালিকা তৈরি হয়নি।</string>
+    <string name="empty_materials_bn">এখনো কোনো স্টাডি ম্যাটেরিয়াল যুক্ত করা হয়নি।</string>
+    <string name="empty_categories_bn">এখনো কোনো প্রস্তুতির ক্যাটাগরি প্রকাশ করা হয়নি।</string>
+    <string name="empty_bookmarks_bn">আপনি এখনো কোনো প্রশ্ন বুকমার্ক করেননি।</string>
+    <string name="empty_notifications_bn">কোনো নতুন বিজ্ঞপ্তি নেই।</string>
+</resources>

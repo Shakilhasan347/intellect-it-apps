@@ -1,0 +1,11 @@
+{
+  "name": "intellect-it-functions",
+  "description": "Trusted server-side MCQ grading and leaderboard ranking Cloud Functions for INTELLECT IT",
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.6.0",
+    "firebase-functions": "^6.0.0"
+  }
+}

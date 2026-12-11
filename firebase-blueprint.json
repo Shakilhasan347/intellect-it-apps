@@ -1,0 +1,336 @@
+{
+  "entities": {
+    "Organization": {
+      "title": "Organization",
+      "description": "Organization profile metadata for INTELLECT IT.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "founder": { "type": "string" },
+        "tagline": { "type": "string" },
+        "mobile": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "website": { "type": "string" },
+        "logoUrl": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "founder", "tagline", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile stored at users/{uid}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "institution": { "type": "string" },
+        "qualification": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin", "super_admin"] },
+        "permissions": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "deactivated"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "role", "permissions", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative admin and super_admin authorization document at admins/{uid}.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "super_admin"] },
+        "permissions": { "type": "array" },
+        "assignedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "permissions", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Preparation category (IT Job, Bank IT, Govt IT, etc.).",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "titleBn": { "type": "string" },
+        "description": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic or recruitment subject in the question bank.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Topic": {
+      "title": "Topic",
+      "description": "Subject topic for organizing questions and notes.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "subjectName": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subjectName", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "Question Bank & Previous Year Question item.",
+      "type": "object",
+      "properties": {
+        "questionText": { "type": "string" },
+        "optionA": { "type": "string" },
+        "optionB": { "type": "string" },
+        "optionC": { "type": "string" },
+        "optionD": { "type": "string" },
+        "correctOption": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "explanation": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "source": { "type": "string" },
+        "isPreviousYear": { "type": "boolean" },
+        "previousYearCategory": { "type": "string" },
+        "examName": { "type": "string" },
+        "organization": { "type": "string" },
+        "examYear": { "type": "string" },
+        "verifiedSource": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["questionText", "optionA", "optionB", "optionC", "optionD", "correctOption", "subject", "difficulty", "isPreviousYear", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "Online MCQ exam metadata and configuration.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "examType": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "totalMarks": { "type": "number" },
+        "marksPerQuestion": { "type": "number" },
+        "negativeMarks": { "type": "number" },
+        "durationMinutes": { "type": "integer" },
+        "startDateMillis": { "type": "integer" },
+        "endDateMillis": { "type": "integer" },
+        "status": { "type": "string", "enum": ["upcoming", "live", "ended", "draft"] },
+        "published": { "type": "boolean" },
+        "resultsPublished": { "type": "boolean" },
+        "allowMultipleAttempts": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "examType", "subject", "totalQuestions", "totalMarks", "marksPerQuestion", "negativeMarks", "durationMinutes", "status", "published", "resultsPublished", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ExamQuestion": {
+      "title": "ExamQuestion",
+      "description": "Student-facing exam question without answer key or explanation.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "questionText": { "type": "string" },
+        "optionA": { "type": "string" },
+        "optionB": { "type": "string" },
+        "optionC": { "type": "string" },
+        "optionD": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "orderIndex", "questionText", "optionA", "optionB", "optionC", "optionD", "published", "createdAt"]
+    },
+    "ExamAnswerKey": {
+      "title": "ExamAnswerKey",
+      "description": "Protected exam answer key and explanation, accessible only to admins and backend grading.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "correctOption": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "explanation": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "questionId", "correctOption", "createdBy", "createdAt"]
+    },
+    "ExamSubmission": {
+      "title": "ExamSubmission",
+      "description": "Immutable student answer submission awaiting or completed server/admin grading.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "answers": { "type": "object" },
+        "timeTakenSeconds": { "type": "integer" },
+        "gradingStatus": { "type": "string", "enum": ["pending", "graded"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "studentId", "studentName", "answers", "timeTakenSeconds", "gradingStatus", "submittedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Verified exam score and breakdown generated by server grading or admin verification.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "submissionId": { "type": "string" },
+        "totalQuestions": { "type": "integer" },
+        "correctAnswers": { "type": "integer" },
+        "wrongAnswers": { "type": "integer" },
+        "unansweredQuestions": { "type": "integer" },
+        "obtainedMarks": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "timeTakenSeconds": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "gradedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "studentId", "studentName", "submissionId", "totalQuestions", "correctAnswers", "wrongAnswers", "unansweredQuestions", "obtainedMarks", "totalMarks", "percentage", "timeTakenSeconds", "published", "gradedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Published exam leaderboard ranking entry.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string" },
+        "examTitle": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "obtainedMarks": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "timeTakenSeconds": { "type": "integer" },
+        "rank": { "type": "integer" },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "examTitle", "studentId", "studentName", "obtainedMarks", "totalMarks", "percentage", "timeTakenSeconds", "rank", "published", "updatedAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Announcements and exam notices.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "published": { "type": "boolean" },
+        "expiryDateMillis": { "type": "integer" },
+        "createdBy": { "type": "string" },
+        "publishedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "published", "createdBy", "publishedAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Topic notes, PDF links, formulas, and preparation guides.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "contentType": { "type": "string" },
+        "subject": { "type": "string" },
+        "topic": { "type": "string" },
+        "textContent": { "type": "string" },
+        "documentUrl": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "contentType", "subject", "published", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Student bookmarked question reference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "questionId": { "type": "string" },
+        "questionText": { "type": "string" },
+        "subject": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "questionId", "questionText", "subject", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification for students or broadcast announcements.",
+      "type": "object",
+      "properties": {
+        "targetUid": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "category": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetUid", "title", "message", "category", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/organizations/{orgId}": { "schema": { "$ref": "#/entities/Organization" }, "description": "Organization metadata." },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "User profiles keyed by Firebase UID." },
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Admin and Super Admin privileges keyed by UID." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Preparation categories." },
+    "/subjects/{subjectId}": { "schema": { "$ref": "#/entities/Subject" }, "description": "Subjects." },
+    "/topics/{topicId}": { "schema": { "$ref": "#/entities/Topic" }, "description": "Topics under subjects." },
+    "/questions/{questionId}": { "schema": { "$ref": "#/entities/Question" }, "description": "Question bank and previous year questions." },
+    "/exams/{examId}": { "schema": { "$ref": "#/entities/Exam" }, "description": "MCQ exams." },
+    "/examQuestions/{docId}": { "schema": { "$ref": "#/entities/ExamQuestion" }, "description": "Public exam questions without answer keys." },
+    "/examAnswerKeys/{docId}": { "schema": { "$ref": "#/entities/ExamAnswerKey" }, "description": "Protected exam answer keys." },
+    "/examSubmissions/{submissionId}": { "schema": { "$ref": "#/entities/ExamSubmission" }, "description": "Student exam submissions." },
+    "/examResults/{resultId}": { "schema": { "$ref": "#/entities/ExamResult" }, "description": "Graded exam results." },
+    "/leaderboards/{entryId}": { "schema": { "$ref": "#/entities/LeaderboardEntry" }, "description": "Exam leaderboard rankings." },
+    "/notices/{noticeId}": { "schema": { "$ref": "#/entities/Notice" }, "description": "Published notices and announcements." },
+    "/studyMaterials/{materialId}": { "schema": { "$ref": "#/entities/StudyMaterial" }, "description": "Study notes and HTTPS PDF links." },
+    "/bookmarks/{bookmarkId}": { "schema": { "$ref": "#/entities/Bookmark" }, "description": "Student question bookmarks." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "Student notifications." }
+  }
+}

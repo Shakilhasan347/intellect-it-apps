@@ -1,0 +1,6 @@
+{
+  "name": "INTELLECT IT",
+  "description": "Official educational platform for IT Job, Bank IT, Government IT, and Competitive Job Exam Preparation in Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "907839208592",
+    "project_id": "intellect-it-app",
+    "storage_bucket": "intellect-it-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:907839208592:android:2d0c1f0fc26da1ebd9ec15",
+        "android_client_info": {
+          "package_name": "com.intellectit.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzcqGrxM89WiidDw6uflwvkBsz4p57Cw4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
